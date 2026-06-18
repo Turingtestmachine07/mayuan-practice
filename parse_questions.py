@@ -92,7 +92,8 @@ def get_chapter(q):
     return candidates[0]
 
 def main():
-    pdf_path = "/Users/chenjiangyubin/Documents/Antigravity/do/mayuan.pdf"
+    dir_path = os.path.dirname(os.path.abspath(__file__))
+    pdf_path = os.path.join(dir_path, "mayuan.pdf")
     
     if not os.path.exists(pdf_path):
         print(f"Error: {pdf_path} does not exist.")
@@ -278,7 +279,7 @@ def main():
     print(f" - 单选题: {dx_count}")
     print(f" - 多选题: {mx_count}")
     
-    output_path = "/Users/chenjiangyubin/Documents/Antigravity/do/questions.json"
+    output_path = os.path.join(dir_path, "questions.json")
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(final_list, f, ensure_ascii=False, indent=2)
     print(f"Saved JSON database to {output_path}")
